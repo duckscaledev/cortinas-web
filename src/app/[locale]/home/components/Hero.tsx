@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 const heroImage =
-  "https://images.unsplash.com/photo-1617597190828-1bf579d485ee?w=1600&h=1000&fit=crop&auto=format";
+  "/images/inicio-banner.jpg";
 
 const curtainStyles = `
 .hero-curtains {

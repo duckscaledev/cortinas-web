@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  redirects() {
+    return [{ source: "/", destination: "/home", permanent: false }];
+  },
   // Remove this header when the site is ready to appear in search results.
   headers() {
     return [

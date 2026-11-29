@@ -85,12 +85,12 @@ export const Header = () => {
                 <Search aria-hidden="true" size={18} />
               )}
             </Button> */}
-            <Button
+            {/* <Button
               className={`${iconButtonClassName} hidden lg:flex`}
               aria-label={t("cart")}
             >
               <ShoppingBag aria-hidden="true" size={18} />
-            </Button>
+            </Button> */}
             <Button
               onPress={() => setIsMobileMenuOpen((open) => !open)}
               className={`${iconButtonClassName} lg:hidden`}
@@ -152,10 +152,10 @@ export const Header = () => {
                   </li>
                 );
               })}
+              <li className="px-4">
+                <LanguageSwitcher />
+              </li>
             </ul>
-            <div className="mt-2 px-4">
-              <LanguageSwitcher />
-            </div>
           </nav>
         )}
       </div>

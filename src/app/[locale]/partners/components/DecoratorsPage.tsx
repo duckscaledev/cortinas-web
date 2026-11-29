@@ -68,7 +68,7 @@ const successStories = [
     project: "storyOneProject",
     description: "storyOneDescription",
     image:
-      "https://images.unsplash.com/photo-1780257562925-d78de6cb6612?w=900&h=675&fit=crop&auto=format",
+      "/images/proyecto-residencia.jpg",
   },
   {
     id: 2,
@@ -76,7 +76,7 @@ const successStories = [
     project: "storyTwoProject",
     description: "storyTwoDescription",
     image:
-      "https://images.unsplash.com/photo-1528822855841-e8bf3134cdc9?w=900&h=675&fit=crop&auto=format",
+      "/images/proyecto-oficinas.jpg",
   },
   {
     id: 3,
@@ -84,7 +84,7 @@ const successStories = [
     project: "storyThreeProject",
     description: "storyThreeDescription",
     image:
-      "https://images.unsplash.com/photo-1573507811472-909cd17e834d?w=900&h=675&fit=crop&auto=format",
+      "/images/proyecto-hotel.jpg",
   },
 ] as const;
 
@@ -497,7 +497,7 @@ export const DecoratorsPage = () => {
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 lg:grid-cols-2 lg:gap-12 lg:px-6">
           <div className="relative order-2 aspect-[4/3] overflow-hidden bg-[#EEECE7] lg:order-1">
             <Image
-              src="https://images.unsplash.com/photo-1664638413509-6aa486866f9a?w=1080&h=810&fit=crop&auto=format"
+              src="/images/decoradores-colaboracion.jpg"
               alt={t("designerImageAlt")}
               fill
               unoptimized

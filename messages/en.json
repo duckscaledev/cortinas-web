@@ -217,6 +217,7 @@
     "electronicInvoicing": "Instant electronic invoicing"
   },
   "Product": {
+    "requestAdvice": "Request advice",
     "loading": "Loading product",
     "name": "Elegance Premium curtain",
     "breadcrumb": "Breadcrumb",
@@ -224,6 +225,10 @@
     "products": "Products",
     "imageAlt": "{name}, view {number}",
     "zoomImage": "Enlarge image",
+    "gallery": "Image gallery",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "swipeImages": "Swipe the photo to either side to see the next one.",
     "viewImage": "View image {number}",
     "collection": "Cortinas J&D collection",
     "ratingSummary": "Rated 5 out of 5 stars, 3 reviews",

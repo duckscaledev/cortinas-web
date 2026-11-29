@@ -66,7 +66,7 @@ export const HomeSections = () => {
             </Link>
           </div>
 
-          <CollectionCards />
+          <CollectionCards mobileCarousel />
 
           <div className="mt-8 flex justify-center md:hidden">
             <Link
@@ -110,7 +110,7 @@ export const HomeSections = () => {
       >
         <div className="relative min-h-[400px] overflow-hidden bg-[#EEECE7] lg:min-h-[600px]">
           <Image
-            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&h=700&fit=crop&auto=format"
+            src="/images/inicio-proceso.jpg"
             alt={t("fabricImageAlt")}
             fill
             unoptimized

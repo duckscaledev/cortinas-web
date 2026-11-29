@@ -217,6 +217,7 @@
     "electronicInvoicing": "Facturación electrónica inmediata"
   },
   "Product": {
+    "requestAdvice": "Solicitar asesoría",
     "loading": "Cargando producto",
     "name": "Cortina Elegance Premium",
     "breadcrumb": "Ruta de navegación",
@@ -224,6 +225,10 @@
     "products": "Productos",
     "imageAlt": "{name} - Vista {number}",
     "zoomImage": "Ampliar imagen",
+    "gallery": "Galería de imágenes",
+    "previousImage": "Imagen anterior",
+    "nextImage": "Imagen siguiente",
+    "swipeImages": "Desliza la foto hacia un lado para ver la siguiente.",
     "viewImage": "Ver imagen {number}",
     "collection": "Colección  Cortinas J&D",
     "ratingSummary": "Valoración: 5 de 5 estrellas, 3 reseñas",

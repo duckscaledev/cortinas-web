@@ -28,7 +28,7 @@ export const LanguageSwitcher = () => {
           document.cookie = `${localeCookie.name}=${nextLocale}; Path=/; Max-Age=${localeCookie.maxAge}; SameSite=Lax${secure}`;
           router.refresh();
         }}
-        className="h-11 w-full cursor-pointer appearance-none bg-transparent pr-9 pl-3 text-sm text-[#0F0F0E] transition-colors hover:bg-[#EEECE7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A18]"
+        className="h-12 w-full cursor-pointer appearance-none bg-transparent pr-9 text-sm text-[#6A655E] transition-colors hover:bg-[#EEECE7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A18] lg:h-11 lg:pl-3 lg:text-[#0F0F0E]"
       >
         {routing.locales.map((language) => (
           <option key={language} value={language} lang={language}>

@@ -27,10 +27,13 @@ const Home = async ({
         aria-label={t("figures")}
         className="border-b border-white/10 bg-[#0F0F0E]"
       >
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-          <dl className="grid grid-cols-2 divide-x divide-white/10 lg:grid-cols-4">
+        <div className="mx-auto w-full max-w-7xl lg:px-10">
+          <dl className="grid grid-cols-2 lg:grid-cols-4">
             {stats.map(({ number, label }) => (
-              <div key={label} className="px-6 py-8 text-center">
+              <div
+                key={label}
+                className="border-white/10 px-6 py-8 text-center max-lg:odd:border-e lg:not-last:border-e"
+              >
                 <dt className="mb-1 text-3xl font-light tracking-tight text-white lg:text-4xl">
                   {number}
                 </dt>

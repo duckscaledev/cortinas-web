@@ -1,9 +1,148 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
+import { Check, Phone, ZoomIn } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Button, Dialog, Modal, ModalOverlay } from "react-aria-components";
+import { MobileProductGallery } from "./MobileProductGallery";
+
+const productImages = [
+  "/images/producto-1.jpg",
+  "/images/producto-2.jpg",
+  "/images/producto-3.jpg",
+  "/images/producto-4.jpg",
+];
+
+const features = [
+  "qualityFeature",
+  "stitchingFeature",
+  "pleatsFeature",
+  "installationFeature",
+  "uvFeature",
+  "washingFeature",
+] as const;
+
+export const ProductDetails: React.FC<{ productId: string }> = () => {
+  const t = useTranslations("Product");
+  const productName = t("name");
+  const [selectedImage, setSelectedImage] = useState(0);
+  const [isImageZoomOpen, setIsImageZoomOpen] = useState(false);
+
+  return (
+    <div className="bg-[#F8F7F4] py-8 text-[#0F0F0E] lg:py-12">
+      <div className="mx-auto w-full max-w-7xl px-4 lg:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+          <MobileProductGallery
+            images={productImages}
+            productName={productName}
+            selectedImage={selectedImage}
+            onSelect={setSelectedImage}
+            onZoom={() => setIsImageZoomOpen(true)}
+          />
+          <div className="hidden lg:block">
+            <div className="group relative mb-4 aspect-square overflow-hidden bg-[#EEECE7]">
+              <Image
+                src={productImages[selectedImage]}
+                alt={t("imageAlt", { name: productName, number: selectedImage + 1 })}
+                fill
+                preload
+                unoptimized
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+              <Button
+                onPress={() => setIsImageZoomOpen(true)}
+                className="absolute right-4 top-4 inline-flex items-center justify-center rounded-sm bg-white/90 p-3 text-[#0F0F0E] opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A18]"
+                aria-label={t("zoomImage")}
+              >
+                <ZoomIn aria-hidden="true" size={20} />
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-4 gap-3">
+              {productImages.map((image, index) => (
+                <Button
+                  key={image}
+                  onPress={() => setSelectedImage(index)}
+                  className={`relative aspect-square overflow-hidden border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A18] ${
+                    selectedImage === index
+                      ? "border-[#1A1A18]"
+                      : "border-transparent"
+                  }`}
+                  aria-label={t("viewImage", { number: index + 1 })}
+                  aria-pressed={selectedImage === index}
+                >
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    unoptimized
+                    sizes="(min-width: 1024px) 12vw, 25vw"
+                    className="object-cover"
+                  />
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h1 className="mb-4 text-3xl font-light lg:text-4xl">{productName}</h1>
+            <p className="mb-8 leading-relaxed text-[#6A655E]">{t("description")}</p>
+            <section className="border border-[#0F0F0E]/15 p-6">
+              <h2 className="mb-4 text-xl">{t("features")}</h2>
+              <ul className="space-y-3">
+                {features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3">
+                    <Check aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-[#1A1A18]" />
+                    <span className="text-[#6A655E]">{t(feature)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <a
+              href="tel:+34900000000"
+              className="mt-8 inline-flex min-h-12 items-center justify-center gap-3 bg-[#1A1A18] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#343430] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1A1A18]"
+            >
+              <Phone aria-hidden="true" size={18} />
+              {t("requestAdvice")}
+            </a>
+          </div>
+        </div>
+      </div>
+      <ModalOverlay
+        isOpen={isImageZoomOpen}
+        onOpenChange={setIsImageZoomOpen}
+        isDismissable
+        className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4"
+      >
+        <Modal className="relative max-h-full w-full max-w-5xl outline-none">
+          <Dialog aria-label={t("zoomedImage", { name: productName })}>
+            <div className="relative aspect-square max-h-[85vh] w-full">
+              <Image
+                src={productImages[selectedImage]}
+                alt={t("zoomedImageAlt", { name: productName, number: selectedImage + 1 })}
+                fill
+                unoptimized
+                sizes="(min-width: 1024px) 80vw, 100vw"
+                className="object-contain"
+              />
+            </div>
+          </Dialog>
+        </Modal>
+      </ModalOverlay>
+    </div>
+  );
+};
+
+/*
+"use client";
+
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { MobileProductGallery } from "./MobileProductGallery";
 import {
   Button,
   Dialog,
@@ -21,10 +160,10 @@ import {
 } from "lucide-react";
 
 const productImages = [
-  "https://images.unsplash.com/photo-1780257562925-d78de6cb6612?w=1080&h=1080&fit=crop&auto=format",
-  "https://images.unsplash.com/photo-1573507811472-909cd17e834d?w=1080&h=1080&fit=crop&auto=format",
-  "https://images.unsplash.com/photo-1781433924229-16c42cfbd644?w=1080&h=1080&fit=crop&auto=format",
-  "https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?w=1080&h=1080&fit=crop&auto=format",
+  "/images/producto-1.jpg",
+  "/images/producto-2.jpg",
+  "/images/producto-3.jpg",
+  "/images/producto-4.jpg",
 ];
 
 const colors = [
@@ -104,14 +243,14 @@ const relatedProducts = [
     name: "relatedBlackout",
     price: "$3,999",
     image:
-      "https://images.unsplash.com/photo-1552858725-2758b5fb1286?w=800&h=800&fit=crop&auto=format",
+      "/images/relacionado-blackout.jpg",
   },
   {
     id: "4",
     name: "relatedSmart",
     price: "$5,499",
     image:
-      "https://images.unsplash.com/photo-1528822855841-e8bf3134cdc9?w=800&h=800&fit=crop&auto=format",
+      "/images/relacionado-automatizado.jpg",
   },
 ] as const;
 
@@ -162,7 +301,14 @@ export const ProductDetails = ({ productId }: { productId: string }) => {
         </nav>
 
         <div className="mb-16 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
+          <MobileProductGallery
+            images={productImages}
+            productName={productName}
+            selectedImage={selectedImage}
+            onSelect={setSelectedImage}
+            onZoom={() => setIsImageZoomOpen(true)}
+          />
+          <div className="hidden lg:block">
             <div className="group relative mb-4 aspect-square overflow-hidden bg-[#EEECE7]">
               <Image
                 src={productImages[selectedImage]}
@@ -537,3 +683,4 @@ export const ProductDetails = ({ productId }: { productId: string }) => {
     </div>
   );
 };
+*/

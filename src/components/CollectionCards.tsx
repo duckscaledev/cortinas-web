@@ -1,7 +1,8 @@
- import Image from "next/image";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { CollectionCarouselLink } from "./CollectionCarouselLink";
 
 export const collections = [
   {
@@ -30,18 +31,21 @@ export const collections = [
   },
 ] as const;
 
-export const CollectionCards = () => {
+export const CollectionCards = ({ mobileCarousel = false }: { mobileCarousel?: boolean }) => {
   const t = useTranslations("Home");
+  const CardLink = mobileCarousel ? CollectionCarouselLink : Link;
 
   return (
-    <div className="grid grid-cols-1 gap-px bg-[#0F0F0E]/[0.12] sm:grid-cols-2 lg:grid-cols-4">
+    <div
+      className={`grid grid-cols-1 gap-px bg-[#0F0F0E]/[0.12] sm:grid-cols-2 lg:grid-cols-4 ${mobileCarousel ? "max-sm:-mx-6 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-6 max-sm:gap-4 max-sm:overflow-x-auto max-sm:bg-transparent max-sm:px-6 max-sm:pb-2 max-sm:[scrollbar-width:none] max-sm:after:w-[calc(12%-1rem)] max-sm:after:shrink-0 max-sm:after:content-['']" : ""}`}
+    >
       {collections.map(({ id, title, tag, image }) => (
-        <Link
+        <CardLink
           key={id}
           href={`/product/${id}`}
-          className="group relative overflow-hidden bg-[#F8F7F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A18]"
+          className={`group relative overflow-hidden bg-[#F8F7F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A18] ${mobileCarousel ? "max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start max-sm:focus-visible:-outline-offset-2 max-sm:motion-safe:[scale:var(--collection-tap-scale,1)]" : ""}`}
         >
-          <div className="relative aspect-[3/4] overflow-hidden bg-[#EEECE7]">
+          <div className="relative aspect-[3/2] overflow-hidden bg-[#EEECE7] sm:aspect-[3/4]">
             <Image
               src={image}
               alt={t(title)}
@@ -73,7 +77,7 @@ export const CollectionCards = () => {
               />
             </div>
           </div>
-        </Link>
+        </CardLink>
       ))}
     </div>
   );
